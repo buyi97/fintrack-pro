@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="corporate" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma Avanzada de Gestión Financiera Personal">
+  <title>Gestión Financiera Personal</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Scripts -->
+  <script src="theme_engine.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <h1>FinTrack Pro</h1>
+      </div>
+
+      <!-- Theme Selector -->
+      <div class="theme-selector">
+        <button class="theme-btn" data-theme="corporate" title="Corporate">
+          <span class="theme-preview corporate"></span>
+        </button>
+        <button class="theme-btn" data-theme="glassmorphism" title="Glassmorphism">
+          <span class="theme-preview glassmorphism"></span>
+        </button>
+        <button class="theme-btn" data-theme="cyber" title="Cyberpunk">
+          <span class="theme-preview cyber"></span>
+        </button>
+        <button class="mode-toggle" id="modeToggle" title="Cambiar modo">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="app-nav">
+    <button class="nav-tab active" data-tab="registro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+      <span>Nuevo Registro</span>
+    </button>
+    <button class="nav-tab" data-tab="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="7"/>
+        <rect x="14" y="14" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span>Dashboard Analítico</span>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <!-- Tab: Nuevo Registro -->
+    <section id="tab-registro" class="tab-content active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Registrar Transacción</h2>
+        </div>
+        <div class="card-body">
+          <form id="transactionForm" class="transaction-form">
+            <div class="form-group">
+              <label for="tipo">Tipo de Transacción</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="tipo" value="Ingreso" required>
+                  <span class="radio-custom"></span>
+                  <span>Ingreso</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="tipo" value="Gasto" required>
+                  <span class="radio-custom"></span>
+                  <span>Gasto</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" required>
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoría</label>
+              <select id="categoria" name="categoria" required>
+                <option value="">Seleccionar categoría</option>
+                <optgroup label="Ingresos">
+                  <option value="Salario">Salario</option>
+                  <option value="Freelance">Freelance</option>
+                  <option value="Inversiones">Inversiones</option>
+                  <option value="Otros Ingresos">Otros Ingresos</option>
+                </optgroup>
+                <optgroup label="Gastos">
+                  <option value="Alimentación">Alimentación</option>
+                  <option value="Transporte">Transporte</option>
+                  <option value="Vivienda">Vivienda</option>
+                  <option value="Salud">Salud</option>
+                  <option value="Entretenimiento">Entretenimiento</option>
+                  <option value="Educación">Educación</option>
+                  <option value="Ropa">Ropa</option>
+                  <option value="Tecnología">Tecnología</option>
+                  <option value="Otros Gastos">Otros Gastos</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="subcategoria">Subcategoría (opcional)</label>
+              <input type="text" id="subcategoria" name="subcategoria" placeholder="Ej: Supermercado, Gasolina...">
+            </div>
+
+            <div class="form-group">
+              <label for="monto">Monto</label>
+              <div class="input-with-icon">
+                <span class="currency-symbol">$</span>
+                <input type="number" id="monto" name="monto" step="0.01" min="0" required placeholder="0.00">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="descripcion">Descripción (opcional)</label>
+              <textarea id="descripcion" name="descripcion" rows="3" placeholder="Detalles adicionales..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+                <span>Guardar Transacción</span>
+              </button>
+              <button type="reset" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+                <span>Limpiar</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Status Messages -->
+          <div id="formStatus" class="form-status hidden">
+            <div class="status-icon"></div>
+            <div class="status-message"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Dashboard Analítico -->
+    <section id="tab-dashboard" class="tab-content">
+      <!-- Filters Panel -->
+      <div class="card filters-panel">
+        <div class="card-header">
+          <h2>Filtros</h2>
+          <button class="btn-icon" id="toggleFilters" title="Expandir/Contraer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-body filters-body">
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="fechaDesde">Desde</label>
+              <input type="date" id="fechaDesde">
+            </div>
+            <div class="filter-group">
+              <label for="fechaHasta">Hasta</label>
+              <input type="date" id="fechaHasta">
+            </div>
+            <div class="filter-group">
+              <label for="filtroTipo">Tipo</label>
+              <select id="filtroTipo">
+                <option value="">Todos</option>
+                <option value="Ingreso">Ingresos</option>
+                <option value="Gasto">Gastos</option>
+              </select>
+            </div>
+            <div class="filter-group filter-categories">
+              <label>Categorías</label>
+              <div class="categories-checkboxes" id="categoriesCheckboxes">
+                <!-- Se llenará dinámicamente -->
+              </div>
+            </div>
+          </div>
+          <div class="filters-actions">
+            <button class="btn btn-primary" id="applyFilters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <path d="M22 4L12 14.01l-3-3"/>
+              </svg>
+              <span>Aplicar Filtros</span>
+            </button>
+            <button class="btn btn-secondary" id="resetFilters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Resetear</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs Section -->
+      <div class="kpi-section">
+        <div class="kpi-header">
+          <h3>Indicadores Clave</h3>
+          <button class="btn-icon" id="toggleKPIs" title="Ocultar/Mostrar KPIs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="kpi-cards" id="kpiCards">
+          <div class="kpi-card">
+            <div class="kpi-icon balance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Balance Total</span>
+              <span class="kpi-value" id="kpiBalance">$0.00</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon daily">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Promedio Diario</span>
+              <span class="kpi-value" id="kpiDailyAvg">$0.00</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon category">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+              </svg>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Mayor Gasto</span>
+              <span class="kpi-value" id="kpiTopCategory">-</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon max">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <div class="kpi-content">
+              <span class="kpi-label">Gasto Máximo</span>
+              <span class="kpi-value" id="kpiMaxExpense">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-grid">
+        <!-- Evolution Chart -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Evolución en el Tiempo</h3>
+            <div class="chart-controls">
+              <select class="chart-type-select" data-chart="evolution">
+                <option value="line">Línea</option>
+                <option value="bar">Barras</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <canvas id="evolutionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Distribution -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Distribución por Categorías</h3>
+            <div class="chart-controls">
+              <select class="chart-type-select" data-chart="category">
+                <option value="doughnut">Doughnut</option>
+                <option value="pie">Pie</option>
+                <option value="polarArea">Polar Area</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Income vs Expenses -->
+        <div class="card chart-card chart-full">
+          <div class="card-header">
+            <h3>Ingresos vs Egresos</h3>
+            <div class="chart-controls">
+              <select class="chart-type-select" data-chart="comparison">
+                <option value="bar">Barras</option>
+                <option value="line">Línea</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body">
+            <canvas id="comparisonChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Cargando datos...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+        </svg>
+        <p>No hay datos disponibles</p>
+        <button class="btn btn-primary" id="loadDataBtn">Cargar Datos</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 FinTrack Pro - Gestión Financiera Personal</p>
+  </footer>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+</body>
+</html>
